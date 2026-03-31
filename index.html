@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivid English - アメリカ日常英単語マスター</title>
+  
+  <!-- SEO Basics -->
+  <meta name="description" content="画像、語源、ゴロ合わせを組み合わせた、視覚と聴覚で覚える新しい英単語学習アプリ。">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;700&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic Background Image -->
+  <div id="bg-layer" class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Vivid English</h1>
+      
+      <div class="category-wrapper">
+        <select id="category-select" class="glass-select">
+          <option value="all" selected>全ての単語 (200)</option>
+          <option value="0">基本動詞 (1-10)</option>
+          <option value="1">相槌・リアクション (11-20)</option>
+          <option value="2">フレーザルバーブ (21-30)</option>
+          <option value="3">つなぎ言葉 (31-40)</option>
+          <option value="4">感情・体調 (41-50)</option>
+          <option value="5">カジュアル・スラング (51-60)</option>
+          <option value="6">ビジネス＆オフィス (61-70)</option>
+          <option value="7">音のリンキング・短縮形 (71-80)</option>
+          <option value="8">句動詞 掛け算ver.2 (81-90)</option>
+          <option value="9">助動詞のニュアンス (91-100)</option>
+          <option value="10">代名詞・冠詞の脱落音 (101-110)</option>
+          <option value="11">超基本前置詞のコアイメージ (111-120)</option>
+          <option value="12">10大基本動詞の真の意味 (121-130)</option>
+          <option value="13">人・人間関係 (131-140)</option>
+          <option value="14">あいさつ・別れ (141-150)</option>
+          <option value="15">日常的な基本動詞 (151-160)</option>
+          <option value="16">食べ物・食事の基本名詞 (161-170)</option>
+          <option value="17">感情・状態の形容詞 (171-180)</option>
+          <option value="18">場所・街の基本名詞 (181-190)</option>
+          <option value="19">お金・買い物の基本動詞 (191-200)</option>
+        </select>
+      </div>
+
+      <div class="controls">
+        <label class="toggle-switch">
+          <input type="checkbox" id="autoplay-toggle">
+          <span class="slider"></span>
+          <span class="label-text">自動再生</span>
+        </label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="hide-meaning-toggle">
+          <span class="slider"></span>
+          <span class="label-text">意味を隠す</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="card-container glass-panel">
+      
+      <div class="word-section">
+        <h2 id="english-word" class="word-text">Welcome</h2>
+        <button id="play-btn" class="play-audio-btn" aria-label="Play pronunciation">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="details-section" class="details-section">
+        <div class="meaning-wrapper">
+          <h3 id="japanese-meaning" class="meaning-text">ようこそ</h3>
+          <div id="meaning-overlay" class="hidden-overlay active-overlay">
+            <span>タップして意味を表示</span>
+          </div>
+        </div>
+
+        <div class="hints-grid">
+          <div class="hint-card">
+            <div class="hint-header">
+              <span class="icon">🔍</span> 語源 (Etymology)
+            </div>
+            <p id="etymology-text" class="hint-content">語源から本質を理解</p>
+          </div>
+          <div class="hint-card">
+            <div class="hint-header">
+              <span class="icon">💡</span> ゴロ合わせ (Mnemonic)
+            </div>
+            <p id="mnemonic-text" class="hint-content">記憶に定着させるヒント</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation-controls">
+        <button id="prev-btn" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <span id="counter" class="counter-text">1 / 10</span>
+        <button id="next-btn" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
